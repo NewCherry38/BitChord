@@ -42,8 +42,11 @@ object AppUpdateChecker {
 
     private const val CACHE_SUBDIR = "updates"
 
+    // Personal build: check this fork, never upstream. An upstream APK is signed
+    // with a different key and lacks the DAP/watch patches, so offering it
+    // replaces this build with one that caps the JM21 at 16-bit.
     private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/kushagrasinghx/BitChord/releases/latest"
+        "https://api.github.com/repos/NewCherry38/bitchord/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
 

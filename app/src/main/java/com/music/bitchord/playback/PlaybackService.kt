@@ -7956,8 +7956,12 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun resolveActiveRouteKind(device: AudioDeviceInfo?): AudioRouting.Kind {
-        if (device == null) return AudioRouting.Kind.PHONE
-        return AudioRouting.kindOf(device.type) ?: AudioRouting.Kind.PHONE
+        // On a DAP there is no phone speaker: whatever the route resolves to (or
+        // fails to) is the hi-fi output, so never fall back to the 16-bit cap.
+        val fallback = if (AudioRouting.isHifiDap) AudioRouting.Kind.WIRED else AudioRouting.Kind.PHONE
+        if (device == null) return fallback
+        val kind = AudioRouting.kindOf(device.type) ?: return fallback
+        return if (kind == AudioRouting.Kind.PHONE) fallback else kind
     }
 
     private fun shouldEnableFloatOutput(): Boolean {
